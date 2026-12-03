@@ -10,8 +10,10 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - Random first-join assignment with duplicate prevention.
 - Ability information GUI and interactive ability-selection GUI: `/powersmp select`.
 - Individual cooldowns, F/offhand activation, sneak + right-click, `/ability1`, `/ability2`, and `/swap`.
+- `/powersmp stats` displays your current ability slots.
 - Craftable Ability Unlock Core to unlock slot two.
-- Admin commands: `/powersmp abilities`, `reroll [player|@a]`, `give`, `reset`, `info`, `reload`, and `core`.
+- Craftable Ability Reroll Token: right-click to reroll your primary ability.
+- Admin commands: `/powersmp abilities`, `select`, `stats`, `reroll [player|@a]`, `give`, `reset`, `info`, `reload`, `core`, and `token`.
 - Unlock Core recipe editor: `/powersmp change core <slot 1-9> <material|AIR>`; view with `/powersmp change show`.
 - Optional resource-pack delivery on join. Configure `settings.resource-pack.enabled`, `url`, and `sha1` in `plugins/PowerSMP/config.yml`.
 
