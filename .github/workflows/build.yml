@@ -110,3 +110,12 @@ jobs:
         with:
           name: PowerSMP-plugin
           path: target/PowerSMP-1.0.0.jar
+      - name: Package resource pack
+        run: |
+          cd resourcepack
+          zip -qr ../PowerSMP-resourcepack.zip .
+      - name: Upload resource pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowerSMP-resourcepack
+          path: PowerSMP-resourcepack.zip
