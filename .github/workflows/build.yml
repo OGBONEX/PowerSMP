@@ -21,10 +21,10 @@ jobs:
       - name: Paper 1.21.11 startup smoke test
         run: |
           VERSION="1.21.11"
-          BUILD=$(curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION" | python -c "import json,sys; print(json.load(sys.stdin)['builds'][-1])")
-          JAR=$(curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION/builds/$BUILD" | python -c "import json,sys; print(json.load(sys.stdin)['downloads']['application']['name'])")
+          USER_AGENT="PowerSMP-CI/1.0 (https://github.com/OGBONEX/PowerSMP)"
+          PAPER_URL=$(curl -fsSL -H "User-Agent: $USER_AGENT" "https://fill.papermc.io/v3/projects/paper/versions/$VERSION/builds?channel=STABLE" | python -c "import json,sys; builds=json.load(sys.stdin); print(next(b['downloads']['server:default']['url'] for b in builds if b.get('channel')=='STABLE'))")
           mkdir -p smoke/plugins
-          curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION/builds/$BUILD/downloads/$JAR" -o smoke/paper.jar
+          curl -fsSL -H "User-Agent: $USER_AGENT" "$PAPER_URL" -o smoke/paper.jar
           cp target/PowerSMP-1.0.0.jar smoke/plugins/
           echo "eula=true" > smoke/eula.txt
           cd smoke
