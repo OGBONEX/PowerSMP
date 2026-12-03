@@ -13,12 +13,14 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - `/powersmp stats` displays your current ability slots.
 - Craftable Ability Unlock Core to unlock slot two.
 - Craftable Ability Reroll Token: right-click to reroll your primary ability.
+- **24 ability-specific scroll recipes**: craft with paper, an amethyst shard and the ability's unique catalyst; right-click to assign it to your primary slot. Duplicate prevention is respected.
+- **24 unique ability textures/models**; the selection GUI, ability slots and scrolls display their matching icon.
 - Admin commands: `/powersmp abilities`, `select`, `stats`, `reroll [player|@a]`, `give`, `reset`, `info`, `reload`, `core`, and `token`.
 - Unlock Core recipe editor: `/powersmp change core <slot 1-9> <material|AIR>`; view with `/powersmp change show`.
 - Optional resource-pack delivery on join. Configure `settings.resource-pack.enabled`, `url`, and `sha1` in `plugins/PowerSMP/config.yml`.
 
 ## Resource pack
-Zip the *contents* of `resourcepack/` so `pack.mcmeta` is at the ZIP root. Host the ZIP over HTTPS and put its direct download URL and SHA-1 in the plugin config. Pack source includes PvP, Grinding and Overpowered category item models and textures.
+Zip the *contents* of `resourcepack/` so `pack.mcmeta` is at the ZIP root. Host the ZIP over HTTPS and put its direct download URL and SHA-1 in the plugin config. Pack source includes unique models and textures for all 24 abilities, plus the three category icons.
 
 ## Build validation
 A GitHub Actions workflow builds with Java 21 and Maven on pushes and pull requests. Runtime testing on a Paper 1.21.11 server is still required before using it on a live world.
