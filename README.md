@@ -9,7 +9,9 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - **24 abilities** across PvP, Grinding and Overpowered categories.
 - Random first-join assignment with duplicate prevention.
 - Ability information GUI and interactive ability-selection GUI: `/powersmp select`.
-- Individual cooldowns, F/offhand activation, sneak + right-click, `/ability1`, `/ability2`, and `/swap`.
+- Individual cooldowns persist across server restarts; check remaining time with `/powersmp cooldowns`.
+- F/offhand activation, sneak + right-click, `/ability1`, `/ability2`, and `/swap`.
+- Ability menus block both clicks and inventory-drag interactions to prevent item movement exploits; temporary selection state is cleared when players leave.
 - `/powersmp stats` displays your current ability slots.
 - Craftable Ability Unlock Core to unlock slot two.
 - Craftable Ability Reroll Token: right-click to reroll your primary ability.
