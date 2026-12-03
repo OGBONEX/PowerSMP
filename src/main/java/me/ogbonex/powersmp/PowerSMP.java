@@ -18,11 +18,11 @@ public final class PowerSMP extends JavaPlugin implements Listener, CommandExecu
     private final Map<UUID, PlayerLoadout> loadouts = new HashMap<>();
     private final Map<String, Long> cooldowns = new HashMap<>();
     private final List<String> abilities = List.of("momentum", "fortune_touch", "world_breaker");
-    private NamespacedKey abilityKey;
+    private NamespacedKey abilityKey;\n    private NamespacedKey abilityCoreKey;
 
     @Override public void onEnable() {
         saveDefaultConfig();
-        abilityKey = new NamespacedKey(this, "ability_icon");
+        abilityKey = new NamespacedKey(this, "ability_icon");\n        abilityCoreKey = new NamespacedKey(this, "ability_unlock_core");\n        registerAbilityCoreRecipe();
         getServer().getPluginManager().registerEvents(this, this);
         for (String cmd : List.of("powersmp", "ability1", "ability2", "swap")) {
             PluginCommand c = getCommand(cmd);
