@@ -18,6 +18,29 @@ jobs:
           cache: maven
       - name: Build plugin
         run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Paper 1.21.11 startup smoke test
+        run: |
+          VERSION="1.21.11"
+          BUILD=$(curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION" | python -c "import json,sys; print(json.load(sys.stdin)['builds'][-1])")
+          JAR=$(curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION/builds/$BUILD" | python -c "import json,sys; print(json.load(sys.stdin)['downloads']['application']['name'])")
+          mkdir -p smoke/plugins
+          curl -fsSL "https://api.papermc.io/v2/projects/paper/versions/$VERSION/builds/$BUILD/downloads/$JAR" -o smoke/paper.jar
+          cp target/PowerSMP-1.0.0.jar smoke/plugins/
+          echo "eula=true" > smoke/eula.txt
+          cd smoke
+          timeout 180s java -Xms512M -Xmx1G -jar paper.jar --nogui > server.log 2>&1 &
+          SERVER_PID=$!
+          for attempt in $(seq 1 90); do
+            if grep -q "Done (" server.log; then break; fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat server.log; exit 1; fi
+            sleep 2
+          done
+          if ! grep -q "Done (" server.log; then cat server.log; echo "Paper did not finish starting."; exit 1; fi
+          if ! grep -q "Enabling PowerSMP" server.log; then cat server.log; echo "PowerSMP did not enable."; exit 1; fi
+          if grep -Eq "Error occurred while enabling PowerSMP|Could not load.*PowerSMP" server.log; then cat server.log; exit 1; fi
+          kill "$SERVER_PID" 2>/dev/null || true
+          wait "$SERVER_PID" 2>/dev/null || true
+          echo "PowerSMP loaded successfully on Paper $VERSION."
       - name: Validate ability resource pack
         run: |
           python - <<'PY'
