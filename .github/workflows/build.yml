@@ -27,20 +27,68 @@ jobs:
           curl -fsSL -H "User-Agent: $USER_AGENT" "$PAPER_URL" -o smoke/paper.jar
           cp target/PowerSMP-1.0.0.jar smoke/plugins/
           echo "eula=true" > smoke/eula.txt
+          TEST_UUID="00000000-0000-0000-0000-000000000001"
+          FUTURE_MS=$(($(date +%s) * 1000 + 600000))
+          mkdir -p smoke/plugins/PowerSMP
+          cat > smoke/plugins/PowerSMP/config.yml <<EOF
+          settings:
+            assign-on-first-join: true
+            prevent-duplicate-abilities: true
+            second-slot-requires-core: true
+            resource-pack:
+              enabled: false
+              url: ""
+              sha1: ""
+          players:
+            $TEST_UUID:
+              primary: momentum
+              secondary: guardian
+              unlocked: true
+          cooldowns:
+            $TEST_UUID:
+              momentum: $FUTURE_MS
+          recipes:
+            unlock-core:
+              - EMERALD_BLOCK
+              - NETHER_STAR
+              - EMERALD_BLOCK
+              - NETHER_STAR
+              - DIAMOND_BLOCK
+              - NETHER_STAR
+              - EMERALD_BLOCK
+              - NETHER_STAR
+              - EMERALD_BLOCK
+          EOF
           cd smoke
-          timeout 180s java -Xms512M -Xmx1G -jar paper.jar --nogui > server.log 2>&1 &
-          SERVER_PID=$!
-          for attempt in $(seq 1 90); do
-            if grep -q "Done (" server.log; then break; fi
-            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat server.log; exit 1; fi
-            sleep 2
-          done
-          if ! grep -q "Done (" server.log; then cat server.log; echo "Paper did not finish starting."; exit 1; fi
-          if ! grep -q "Enabling PowerSMP" server.log; then cat server.log; echo "PowerSMP did not enable."; exit 1; fi
-          if grep -Eq "Error occurred while enabling PowerSMP|Could not load.*PowerSMP" server.log; then cat server.log; exit 1; fi
-          kill "$SERVER_PID" 2>/dev/null || true
-          wait "$SERVER_PID" 2>/dev/null || true
-          echo "PowerSMP loaded successfully on Paper $VERSION."
+          run_server_and_verify() {
+            rm -f server.in
+            mkfifo server.in
+            timeout 180s java -Xms512M -Xmx1G -jar paper.jar --nogui < server.in > server.log 2>&1 &
+            SERVER_PID=$!
+            exec 3> server.in
+            for attempt in $(seq 1 90); do
+              if grep -q "Done (" server.log; then break; fi
+              if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat server.log; exit 1; fi
+              sleep 2
+            done
+            if ! grep -q "Done (" server.log; then cat server.log; echo "Paper did not finish starting."; exit 1; fi
+            if ! grep -q "Enabling PowerSMP" server.log; then cat server.log; echo "PowerSMP did not enable."; exit 1; fi
+            if grep -Eq "Error occurred while enabling PowerSMP|Could not load.*PowerSMP" server.log; then cat server.log; exit 1; fi
+            echo "powersmp verify" >&3
+            for attempt in $(seq 1 15); do
+              if grep -q "PowerSMP verification: PASS" server.log; then break; fi
+              sleep 1
+            done
+            if ! grep -q "PowerSMP verification: PASS" server.log; then cat server.log; echo "PowerSMP diagnostics failed."; exit 1; fi
+            if ! grep -q "2 saved assignments and 1 active cooldowns" server.log; then cat server.log; echo "Saved player data or cooldown fixture was not restored."; exit 1; fi
+            echo "stop" >&3
+            exec 3>&-
+            wait "$SERVER_PID"
+            rm -f server.in
+          }
+          run_server_and_verify
+          run_server_and_verify
+          echo "PowerSMP loaded, recipes and ability data verified, and player/cooldown data survived a restart on Paper $VERSION."
       - name: Validate ability resource pack
         run: |
           python - <<'PY'
