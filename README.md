@@ -17,7 +17,9 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - Craftable Ability Reroll Token: right-click to reroll your primary ability.
 - **24 ability-specific scroll recipes**: craft with paper, an amethyst shard and the ability's unique catalyst; right-click to assign it to your primary slot. Duplicate prevention is respected.
 - **24 unique ability textures/models**; the selection GUI, ability slots and scrolls display their matching icon.
-- Admin commands: `/powersmp abilities`, `select`, `stats`, `reroll [player|@a]`, `give`, `reset`, `info`, `reload`, `core`, and `token`.
+- Admin commands: `/powersmp abilities`, `select`, `stats`, `cooldowns`, `verify`, `reroll [player|@a]`, `give <player> <ability> [1|2]`, `reset <player>`, `info`, `reload`, `core`, and `token`.
+- `/powersmp verify` checks all 24 registered abilities and activation handlers, ability scroll recipes, core/token recipes, saved assignments, duplicate assignments, and active cooldown records.
+- `/powersmp give <player> <ability> [1|2]` validates duplicate assignments and slot unlocks; without a slot, it fills the primary slot first and then the secondary slot. `/powersmp reset <player>` clears their abilities, slot unlock, and cooldowns before assigning a fresh primary ability.
 - Unlock Core recipe editor: `/powersmp change core <slot 1-9> <material|AIR>`; view with `/powersmp change show`.
 - Optional resource-pack delivery on join. Configure `settings.resource-pack.enabled`, `url`, and `sha1` in `plugins/PowerSMP/config.yml`.
 
@@ -25,4 +27,4 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 Zip the *contents* of `resourcepack/` so `pack.mcmeta` is at the ZIP root. Host the ZIP over HTTPS and put its direct download URL and SHA-1 in the plugin config. Pack source includes unique models and textures for all 24 abilities, plus the three category icons.
 
 ## Build validation
-A GitHub Actions workflow builds with Java 21 and Maven on pushes and pull requests. Runtime testing on a Paper 1.21.11 server is still required before using it on a live world.
+A GitHub Actions workflow builds with Java 21 and Maven on pushes and pull requests. It also starts Paper 1.21.11 twice, runs `/powersmp verify`, and checks that fixture player assignments and an active cooldown survive a server restart. This is an automated startup/persistence smoke test; it does not replace a full multiplayer gameplay test. See [TESTING.md](TESTING.md) for the in-game release checklist.
