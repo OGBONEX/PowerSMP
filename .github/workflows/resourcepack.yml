@@ -1,0 +1,35 @@
+name: Package PowerSMP Resource Pack
+on:
+  push:
+    paths:
+      - "resourcepack/**"
+      - ".github/workflows/resourcepack.yml"
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and package resource pack
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("resourcepack/assets/powersmp")
+          ids = ["momentum","fortune_touch","world_breaker","shadow_step","guardian","combo_breaker","ore_sense","lumberjack","harvest_blessing","cataclysm","immortal","time_warp","soul_hunter","critical_master","revenge","shadow_clone","ore_hunter","tree_devourer","treasure_seeker","miner_spirit","infinity","absolute_zero","reality_control","annihilation"]
+          for ability in ids:
+              item = root / "items" / "ability" / f"{ability}.json"
+              model = root / "models" / "item" / "abilities" / f"{ability}.json"
+              texture = root / "textures" / "abilities" / f"{ability}.png"
+              assert json.loads(item.read_text())["model"]["model"] == f"powersmp:item/abilities/{ability}"
+              assert json.loads(model.read_text())["textures"]["layer0"] == f"powersmp:abilities/{ability}"
+              assert texture.read_bytes().startswith(bytes([137,80,78,71,13,10,26,10]))
+          print(f"Validated {len(ids)} ability assets.")
+          PY
+          cd resourcepack
+          zip -qr ../PowerSMP-resourcepack.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PowerSMP-resourcepack
+          path: PowerSMP-resourcepack.zip
+          if-no-files-found: error
