@@ -1,0 +1,29 @@
+name: PowerSMP
+version: 1.0.0
+main: me.ogbonex.powersmp.PowerSMP
+api-version: '1.21.11'
+authors: [OGBONEX]
+description: Original Power SMP gameplay plugin.
+commands:
+  powersmp:
+    description: Main Power SMP administration command.
+    usage: /powersmp
+    permission: powersmp.admin
+  ability1:
+    description: Activate your first ability.
+    permission: powersmp.use
+  ability2:
+    description: Activate your second ability.
+    permission: powersmp.use
+  swap:
+    description: Swap your two ability slots.
+    permission: powersmp.use
+permissions:
+  powersmp.use:
+    default: true
+  powersmp.admin:
+    default: op
+  powersmp.admin.reroll:
+    default: op
+  powersmp.admin.rerollall:
+    default: op

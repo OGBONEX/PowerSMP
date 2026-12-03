@@ -1,0 +1,22 @@
+settings:
+  assign-on-first-join: true
+  prevent-duplicate-abilities: true
+  second-slot-requires-core: true
+  ability-cooldown-seconds: 35
+  resource-pack:
+    enabled: false
+    url: ""
+    sha1: ""
+abilities:
+  momentum:
+    category: pvp
+    display-name: "&cMomentum"
+    description: "Build momentum while moving, then burst forward."
+  fortune_touch:
+    category: grinding
+    display-name: "&aFortune Touch"
+    description: "Temporarily improves eligible ore drops."
+  world_breaker:
+    category: overpowered
+    display-name: "&dWorld Breaker"
+    description: "Release a dramatic shockwave around yourself."
