@@ -6,8 +6,8 @@ Paper 1.21.11 plugin (Java 21) with a Minecraft Java resource-pack source.
 Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.jar`. Copy the JAR into your server's `plugins` directory.
 
 ## Implemented features
-- 12 abilities across PvP, Grinding and Overpowered categories.
-- Random first-join assignment and duplicate prevention.
+- **24 abilities** across PvP, Grinding and Overpowered categories.
+- Random first-join assignment with duplicate prevention.
 - Ability GUI, individual cooldowns, F/offhand activation, sneak + right-click, `/ability1`, `/ability2`, and `/swap`.
 - Craftable Ability Unlock Core to unlock slot two.
 - Admin commands: `/powersmp abilities`, `reroll [player|@a]`, `give`, `reset`, `info`, `reload`, and `core`.
