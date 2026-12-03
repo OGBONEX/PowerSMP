@@ -6,3 +6,14 @@ settings:
     enabled: false
     url: ""
     sha1: ""
+recipes:
+  unlock-core:
+    - EMERALD_BLOCK
+    - NETHER_STAR
+    - EMERALD_BLOCK
+    - NETHER_STAR
+    - DIAMOND_BLOCK
+    - NETHER_STAR
+    - EMERALD_BLOCK
+    - NETHER_STAR
+    - EMERALD_BLOCK
