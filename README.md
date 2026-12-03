@@ -1,14 +1,8 @@
 # Power SMP
 
-An original Minecraft SMP plugin for **Paper 1.21.11**, built with Java 21 and Maven. The repository contains both the server plugin and its matching resource-pack source.
+An original Minecraft server plugin for **Paper 1.21.11**, built with Java 21 and Maven. This repository contains the plugin source and matching resource-pack source.
 
-## Project layout
-
-- `src/main/java` — Paper plugin source.
-- `src/main/resources` — plugin metadata and configuration.
-- `resourcepack/` — resource-pack source, custom item models, and PNG ability-category icons.
-
-## Build the plugin
+## Build
 
 Install JDK 21 and Maven 3.9+, then run from the repository root:
 
@@ -16,27 +10,26 @@ Install JDK 21 and Maven 3.9+, then run from the repository root:
 mvn clean package
 ```
 
-The plugin JAR will be created in `target/PowerSMP-1.0.0.jar`. Put that JAR in the Paper server's `plugins` folder and restart the server.
+The plugin JAR is produced at `target/PowerSMP-1.0.0.jar`. Copy it into the Paper server's `plugins` folder.
 
 ## Resource pack
 
-The resource pack is in `resourcepack/`. Zip the **contents** of that folder (so `pack.mcmeta` is at the ZIP root), then host the ZIP and set the URL and SHA-1 in `plugins/PowerSMP/config.yml` under `settings.resource-pack`. Automatic pack delivery is not wired up yet.
+The source pack is in `resourcepack/`. Zip the **contents** of that folder (so `pack.mcmeta` is at the ZIP root). The pack uses format 75 for Java 1.21.11 and includes three 64×64 pixel-art category icons (PvP, Grinding, Overpowered), modern item definitions, and model JSON. The plugin uses the category model as the ability icon in its GUI.
 
-The pack uses resource-pack format 75 for Java 1.21.11. See the [pack format reference](https://minecraft.wiki/w/Pack_format). The current textures are starter category icons; individual ability artwork will be added as the ability catalogue is finalized.
+To distribute the pack, host the ZIP and configure its URL and SHA-1 in `plugins/PowerSMP/config.yml`. Automatic server pack delivery is not implemented yet.
 
-## Current implementation
+## Included gameplay
 
-- First-join random assignment from the initial ability registry.
-- Duplicate prevention checks saved player assignments, including offline players.
-- First-slot activation with the offhand key and `/ability1`.
-- Second-slot activation with sneak + right-click and `/ability2`.
-- `/swap` swaps unlocked ability slots.
-- `/powersmp` opens the ability-slot GUI.
-- `/powersmp reroll`, `/powersmp reroll <player>`, and `/powersmp reroll @a`.
-- `/powersmp give <player> <ability>`, `/powersmp info <player>`, and `/powersmp reload`.
-- Craftable Ability Unlock Core: 3x3 recipe (Emerald Block / Nether Star / Diamond Block pattern); right-click it to unlock and fill slot two.
-- Resource-pack item models and three original pixel-art category textures.
+- Random first-join ability assignment with duplicate prevention across stored player assignments.
+- Starter abilities: Momentum (PvP), Fortune Touch (Grinding), and World Breaker (Overpowered).
+- F/offhand key and `/ability1` activate slot one.
+- Sneak + right-click and `/ability2` activate slot two.
+- `/swap` swaps unlocked slots.
+- `/powersmp` opens the ability GUI; `/powersmp abilities` lists abilities.
+- Admin commands: `/powersmp reroll [player|@a]`, `/powersmp give <player> <ability>`, `/powersmp reset <player>`, `/powersmp info <player>`, and `/powersmp reload`.
+- Craftable Ability Unlock Core; right-click it to unlock the second slot.
+- Per-ability cooldown tracking.
 
-## Important development status
+## Development status
 
-This is the first implementation milestone, not a finished release. Build and test it on a Paper 1.21.11 test server before using it on a live world. The recipe editor behind `/powersmp change`, per-ability crafting recipes, full ability catalogue, custom GUI artwork, automatic resource-pack hosting/delivery, and expanded cooldown/configuration handling are still to be implemented.
+This is an initial playable framework, not a finished public release. The full ability catalogue, per-ability crafting/recipe editor (`/powersmp change`), resource-pack auto-delivery, and extended balance/configuration options remain future work. The code and resource-pack files have been committed, but a JAR has **not** been built or tested in this environment because GitHub/Maven dependency access was unavailable. Run the build command above and test on a Paper 1.21.11 test server before using it on a live world.
