@@ -6,17 +6,17 @@ authors: [OGBONEX]
 description: Original Power SMP gameplay plugin.
 commands:
   powersmp:
-    description: Main Power SMP administration command.
+    description: Main Power SMP command.
     usage: /powersmp
-    permission: powersmp.admin
+    permission: powersmp.use
   ability1:
-    description: Activate your first ability.
+    description: Activate ability slot one.
     permission: powersmp.use
   ability2:
-    description: Activate your second ability.
+    description: Activate ability slot two.
     permission: powersmp.use
   swap:
-    description: Swap your two ability slots.
+    description: Swap ability slots.
     permission: powersmp.use
 permissions:
   powersmp.use:
