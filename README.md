@@ -10,9 +10,10 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - Random first-join assignment with duplicate prevention.
 - Ability information GUI and interactive ability-selection GUI: `/powersmp select`.
 - Individual cooldowns persist across server restarts; check remaining time with `/powersmp cooldowns`.
-- F/offhand activation, sneak + right-click in the air for slot 2, `/ability1`, `/ability2`, and `/swap`. Sneak-right-clicking a block is left to vanilla interactions and block placement.
+- F-key activation for slot 1 (toggle per player with `/powersmp fkey` to restore normal offhand swapping), sneak + right-click in the air for slot 2, `/ability1`, `/ability2`, and `/swap`. Sneak-right-clicking a block is left to vanilla interactions and block placement.
+- `/swap` now requires both slots to contain valid abilities, preventing an empty secondary slot from moving the primary ability unexpectedly.
 - Ability menus block both clicks and inventory-drag interactions to prevent item movement exploits; temporary selection state is cleared when players leave.
-- `/powersmp stats` displays your current ability slots. `/powersmp profile [online-player]` shows a player’s assigned abilities and secondary-slot unlock status; `/powersmp help` lists player and admin commands.
+- `/powersmp stats` displays your current ability slots. `/powersmp fkey` toggles F-key activation per player; the preference persists across restarts. `/powersmp profile [online-player]` shows a player’s assigned abilities and secondary-slot unlock status; `/powersmp help` lists player and admin commands.
 - Craftable Ability Unlock Core to unlock slot two.
 - Craftable Ability Reroll Token: right-click to reroll your primary ability.
 - **24 ability-specific scroll recipes**: craft with paper, an amethyst shard and the ability's unique catalyst; right-click to assign it to your primary slot. Duplicate prevention is respected.
