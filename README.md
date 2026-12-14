@@ -24,6 +24,10 @@ Run `mvn clean package` with JDK 21 and Maven. Output: `target/PowerSMP-1.0.0.ja
 - Unlock Core recipe editor: `/powersmp change core <slot 1-9> <material|AIR>`; view with `/powersmp change show`.
 - Optional resource-pack delivery on join. Configure `settings.resource-pack.enabled`, `url`, and `sha1` in `plugins/PowerSMP/config.yml`.
 
+## Automatic updates
+
+PowerSMP checks the latest published GitHub Release at startup. If a newer stable release is available, it downloads the matching `PowerSMP-<version>.jar` asset, verifies the SHA-256 digest and plugin identity, and places it in the server's `plugins/update/` folder. Paper applies it on the next full server restart; the plugin never replaces its own running JAR. Automatic updates can be disabled with `updates.enabled: false` in `plugins/PowerSMP/config.yml`. Releases are published by pushing a version tag such as `v1.0.1`; the tag, Maven version, and `plugin.yml` version must match. For a private repository, provide a read-only GitHub token in the server environment variable `POWERSMP_GITHUB_TOKEN` (do not put tokens in the config or share them in chat).
+
 ## Resource pack
 Zip the *contents* of `resourcepack/` so `pack.mcmeta` is at the ZIP root. Host the ZIP over HTTPS and put its direct download URL and SHA-1 in the plugin config. Pack source includes unique models and textures for all 24 abilities, plus the three category icons.
 
