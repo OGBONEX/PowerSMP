@@ -47,7 +47,7 @@ final class UpdateChecker {
             HttpRequest.Builder apiRequest = HttpRequest.newBuilder(URI.create(RELEASE_API))
                     .timeout(Duration.ofSeconds(20))
                     .header("Accept", "application/vnd.github+json")
-                    .header("X-GitHub-Api-Version", "2022-11-28")
+                    .header("X-GitHub-Api-Version", "2026-03-10")
                     .header("User-Agent", "PowerSMP-AutoUpdater");
             String token = System.getenv("POWERSMP_GITHUB_TOKEN");
             if (token != null && !token.isBlank()) {
@@ -144,8 +144,12 @@ final class UpdateChecker {
                 verifyPluginJar(temporaryFile, latest.toString());
 
                 Path stagedFile = updateDirectory.resolve("PowerSMP-" + latest + ".jar");
-                Files.move(temporaryFile, stagedFile, StandardCopyOption.REPLACE_EXISTING,
-                        StandardCopyOption.ATOMIC_MOVE);
+                try {
+                    Files.move(temporaryFile, stagedFile, StandardCopyOption.REPLACE_EXISTING,
+                            StandardCopyOption.ATOMIC_MOVE);
+                } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                    Files.move(temporaryFile, stagedFile, StandardCopyOption.REPLACE_EXISTING);
+                }
                 plugin.getLogger().info("Verified PowerSMP v" + latest
                         + " and staged it in plugins/update/. Restart the server to install it.");
             } finally {
@@ -158,20 +162,14 @@ final class UpdateChecker {
     }
 
     private static Asset findPluginAsset(String releaseJson) {
-        Matcher nameMatcher = Pattern.compile("\\\"name\\\"\\s*:\\s*\\\"(" + ASSET_NAME + ")\\\"")
+        Matcher nameMatcher = Pattern.compile("\"name\"\\s*:\\s*\"(" + ASSET_NAME + ")\"")
                 .matcher(releaseJson);
-        if (!nameMatcher.find()) {
-            return null;
-        }
+        if (!nameMatcher.find()) return null;
 
         int objectStart = releaseJson.lastIndexOf('{', nameMatcher.start());
-        if (objectStart < 0) {
-            return null;
-        }
+        if (objectStart < 0) return null;
         int objectEnd = findObjectEnd(releaseJson, objectStart);
-        if (objectEnd < 0) {
-            return null;
-        }
+        if (objectEnd < 0) return null;
 
         String assetJson = releaseJson.substring(objectStart, objectEnd + 1);
         String url = jsonString(assetJson, "browser_download_url");
@@ -190,7 +188,7 @@ final class UpdateChecker {
             char c = json.charAt(i);
             if (inString) {
                 if (escaped) escaped = false;
-                else if (c == '\\\\') escaped = true;
+                else if (c == '\\') escaped = true;
                 else if (c == '"') inString = false;
                 continue;
             }
@@ -202,16 +200,10 @@ final class UpdateChecker {
     }
 
     private static String jsonString(String json, String key) {
-        Pattern pattern = Pattern.compile("\\\"" + Pattern.quote(key)
-                + "\\\"\\s*:\\s*\\\"((?:\\\\\\\\.|[^\\\"\\\\])*)\\\"");
+        Pattern pattern = Pattern.compile("\"" + Pattern.quote(key)
+                + "\"\\s*:\\s*\"([^\"]*)\"");
         Matcher matcher = pattern.matcher(json);
-        if (!matcher.find()) return null;
-        return matcher.group(1).replace("\\\\/", "/")
-                .replace("\\\\u0026", "&")
-                .replace("\\\\u003d", "=")
-                .replace("\\\\u002f", "/")
-                .replace("\\\\\"", "\\\"")
-                .replace("\\\\\\\\", "\\\\");
+        return matcher.find() ? matcher.group(1) : null;
     }
 
     private static void verifyPluginJar(Path jarPath, String expectedVersion) throws Exception {
