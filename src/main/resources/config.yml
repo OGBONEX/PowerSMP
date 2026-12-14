@@ -1,3 +1,6 @@
+updates:
+  enabled: true
+
 settings:
   assign-on-first-join: true
   prevent-duplicate-abilities: true
