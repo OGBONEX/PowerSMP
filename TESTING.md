@@ -94,3 +94,9 @@ A release is ready only when:
 5. The server world is backed up before deployment.
 
 The CI smoke test does not simulate real player input or multiplayer combat. Those checks must be completed in-game before calling the plugin fully tested.
+
+
+## Regression checks added
+- Confirm `/powersmp fkey` toggles F-key activation off and on, restores vanilla offhand swapping while disabled, and persists after a restart.
+- Confirm `/swap` refuses to run when either slot is empty and swaps both assigned abilities when both slots are populated.
+- Confirm World Breaker does not apply an invalid velocity when another living entity overlaps the activating player.
