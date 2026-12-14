@@ -73,6 +73,8 @@ Also confirm that slot 1 activates with F / `/ability1`, and slot 2 activates wi
 
 - [ ] A non-operator cannot use admin-only commands such as `give`, `reset`, `core`, `token`, `verify`, or `reload`.
 - [ ] An operator can use `/powersmp verify` and receives PASS.
+- [ ] While sneaking, place blocks against other blocks and interact with containers; confirm vanilla placement/interactions work. Confirm slot 2 activates with sneak + right-click in the air or `/ability2`.
+- [ ] Confirm all 24 custom icons render in the GUI, held scrolls, and inventory after enabling the resource pack and reloading with F3 + T.
 - [ ] Test `/powersmp give <player> <ability>` and explicit slot 1 / slot 2 assignment.
 - [ ] Confirm slot 2 assignment is rejected until the target has unlocked it.
 - [ ] Confirm duplicate assignment to another player is rejected when duplicate prevention is enabled.
