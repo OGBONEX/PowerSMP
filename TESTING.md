@@ -55,6 +55,8 @@ Also confirm that slot 1 activates with F / `/ability1`, and slot 2 activates wi
 
 - [ ] Join for the first time and confirm a primary ability is assigned.
 - [ ] Rejoin and confirm the assignment is unchanged.
+- [ ] Reroll while slot 2 is assigned and confirm the new primary ability is not the same as the secondary ability.
+- [ ] Test `/powersmp help` and `/powersmp profile [online-player]` as a player and from console.
 - [ ] Unlock slot 2, assign a secondary ability, and confirm both slots remain after reconnecting.
 - [ ] Activate an ability, restart the server while its cooldown is active, and confirm the remaining cooldown is still shown.
 - [ ] Wait for the cooldown to expire and confirm the ability becomes ready.
