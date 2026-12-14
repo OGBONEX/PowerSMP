@@ -2,9 +2,12 @@ name: Build PowerSMP
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +28,9 @@ jobs:
           PAPER_URL=$(curl -fsSL -H "User-Agent: $USER_AGENT" "https://fill.papermc.io/v3/projects/paper/versions/$VERSION/builds?channel=STABLE" | python -c "import json,sys; builds=json.load(sys.stdin); print(next(b['downloads']['server:default']['url'] for b in builds if b.get('channel')=='STABLE'))")
           mkdir -p smoke/plugins
           curl -fsSL -H "User-Agent: $USER_AGENT" "$PAPER_URL" -o smoke/paper.jar
-          cp target/PowerSMP-1.0.0.jar smoke/plugins/
+          PLUGIN_JAR=$(find target -maxdepth 1 -type f -name 'PowerSMP-*.jar' -print -quit)
+test -n "$PLUGIN_JAR"
+cp "$PLUGIN_JAR" smoke/plugins/
           echo "eula=true" > smoke/eula.txt
           TEST_UUID="00000000-0000-0000-0000-000000000001"
           FUTURE_MS=$(($(date +%s) * 1000 + 600000))
@@ -111,7 +116,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PowerSMP-plugin
-          path: target/PowerSMP-1.0.0.jar
+          path: target/PowerSMP-*.jar
       - name: Package resource pack
         run: |
           cd resourcepack
@@ -121,3 +126,18 @@ jobs:
         with:
           name: PowerSMP-resourcepack
           path: PowerSMP-resourcepack.zip
+
+      - name: Publish tagged GitHub release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          POM_VERSION=$(python -c "import xml.etree.ElementTree as ET; print(ET.parse('pom.xml').getroot().findtext('{http://maven.apache.org/POM/4.0.0}version'))")
+          PLUGIN_VERSION=$(sed -n 's/^version: *//p' src/main/resources/plugin.yml | head -n1 | tr -d "'\"")
+          if [ "$VERSION" != "$POM_VERSION" ] || [ "$VERSION" != "$PLUGIN_VERSION" ]; then
+            echo "Tag, Maven version, and plugin.yml version must match."
+            exit 1
+          fi
+          gh release create "$TAG" target/PowerSMP-*.jar --title "PowerSMP $TAG" --generate-notes
