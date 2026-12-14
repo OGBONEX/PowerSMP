@@ -2,6 +2,10 @@ settings:
   assign-on-first-join: true
   prevent-duplicate-abilities: true
   second-slot-requires-core: true
+  # When enabled, F activates slot 1 and cancels vanilla offhand swapping.
+  # Players can use /powersmp fkey to restore normal F-key swapping for themselves.
+  activation:
+    f-key: true
   resource-pack:
     enabled: false
     url: ""
