@@ -1,6 +1,10 @@
 updates:
   enabled: true
 
+hud:
+  enabled: true
+  refresh-ticks: 5
+
 settings:
   assign-on-first-join: true
   prevent-duplicate-abilities: true
