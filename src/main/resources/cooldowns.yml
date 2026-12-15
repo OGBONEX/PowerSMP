@@ -1,0 +1,30 @@
+# PowerSMP per-ability cooldowns
+# Values are measured in seconds.
+# Set a value to 0 to disable that ability's cooldown.
+# Changes are loaded with /powersmp reload.
+
+cooldowns:
+  momentum: 35
+  fortune_touch: 55
+  world_breaker: 100
+  shadow_step: 50
+  guardian: 65
+  combo_breaker: 45
+  ore_sense: 70
+  lumberjack: 60
+  harvest_blessing: 75
+  cataclysm: 150
+  immortal: 180
+  time_warp: 120
+  soul_hunter: 70
+  critical_master: 75
+  revenge: 85
+  shadow_clone: 90
+  ore_hunter: 80
+  tree_devourer: 75
+  treasure_seeker: 90
+  miner_spirit: 80
+  infinity: 180
+  absolute_zero: 160
+  reality_control: 150
+  annihilation: 200
