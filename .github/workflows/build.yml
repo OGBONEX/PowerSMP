@@ -102,13 +102,14 @@ jobs:
           root = Path("resourcepack/assets/powersmp")
           atlas = json.loads(Path("resourcepack/assets/minecraft/atlases/items.json").read_text())
           assert {"type": "minecraft:directory", "source": "abilities", "prefix": "powersmp:abilities/"} in atlas["sources"]
-          ids = ["momentum","fortune_touch","world_breaker","shadow_step","guardian","combo_breaker","ore_sense","lumberjack","harvest_blessing","cataclysm","immortal","time_warp","soul_hunter","critical_master","revenge","shadow_clone","ore_hunter","tree_devourer","treasure_seeker","miner_spirit","infinity","absolute_zero","reality_control","annihilation"]
+          ids = ["momentum","fortune_touch","world_breaker","shadow_step","guardian","combo_breaker","ore_sense","lumberjack","harvest_blessing","cataclysm","immortal","time_warp","soul_hunter","critical_master","revenge","shadow_clone","ore_hunter","tree_devourer","treasure_seeker","miner_spirit","infinity","absolute_zero","reality_control","annihilation","arena_lock"]
           for ability in ids:
               item = root / "items" / "ability" / f"{ability}.json"
               model = root / "models" / "item" / "abilities" / f"{ability}.json"
-              texture = root / "textures" / "abilities" / f"{ability}.png"
+              texture_id = "annihilation" if ability == "arena_lock" else ability
+              texture = root / "textures" / "abilities" / f"{texture_id}.png"
               assert json.loads(item.read_text())["model"]["model"] == f"powersmp:item/abilities/{ability}"
-              assert json.loads(model.read_text())["textures"]["layer0"] == f"powersmp:abilities/{ability}"
+              assert json.loads(model.read_text())["textures"]["layer0"] == f"powersmp:abilities/{texture_id}"
               assert texture.read_bytes().startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10]))
           print(f"Validated {len(ids)} ability item models, PNG textures, and atlas registration.")
           PY
