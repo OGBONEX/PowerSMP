@@ -140,4 +140,4 @@ jobs:
             echo "Tag, Maven version, and plugin.yml version must match."
             exit 1
           fi
-          gh release create "$TAG" target/PowerSMP-*.jar --title "PowerSMP $TAG" --generate-notes
+          gh release create "$TAG" target/PowerSMP-*.jar PowerSMP-resourcepack.zip --title "PowerSMP $TAG" --generate-notes
