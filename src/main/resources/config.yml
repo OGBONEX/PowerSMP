@@ -6,7 +6,7 @@ settings:
   prevent-duplicate-abilities: true
   second-slot-requires-core: true
   resource-pack:
-    enabled: true
+    enabled: false
     url: "https://github.com/OGBONEX/PowerSMP/releases/latest/download/PowerSMP-resourcepack.zip"
     sha1: ""
 recipes:
