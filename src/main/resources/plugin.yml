@@ -16,7 +16,11 @@ commands:
     description: Activate ability slot two.
     permission: powersmp.use
   swap:
-    description: Swap ability slots.
+    description: Switch the active ability slot.
+    permission: powersmp.use
+  recipes:
+    description: View craftable PowerSMP items and recipes.
+    usage: /recipes
     permission: powersmp.use
 permissions:
   powersmp.use:
