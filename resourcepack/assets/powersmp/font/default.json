@@ -218,7 +218,7 @@
     },
     {
       "type": "bitmap",
-      "file": "powersmp:abilities/annihilation.png",
+      "file": "powersmp:abilities/arena_lock.png",
       "ascent": 12,
       "height": 16,
       "chars": [

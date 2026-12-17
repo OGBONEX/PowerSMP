@@ -106,12 +106,20 @@ jobs:
           for ability in ids:
               item = root / "items" / "ability" / f"{ability}.json"
               model = root / "models" / "item" / "abilities" / f"{ability}.json"
-              texture_id = "annihilation" if ability == "arena_lock" else ability
+              texture_id = ability
               texture = root / "textures" / "abilities" / f"{texture_id}.png"
               assert json.loads(item.read_text())["model"]["model"] == f"powersmp:item/abilities/{ability}"
               assert json.loads(model.read_text())["textures"]["layer0"] == f"powersmp:abilities/{texture_id}"
               assert texture.read_bytes().startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10]))
-          print(f"Validated {len(ids)} ability item models, PNG textures, and atlas registration.")
+          utility = ["ability_unlock_core","ability_reroll_token","cooldown_reset_crystal"]
+          for item in utility:
+              item_json = root / "items" / "utility" / f"{item}.json"
+              model_json = root / "models" / "item" / "utility" / f"{item}.json"
+              texture = root / "textures" / "utility" / f"{item}.png"
+              assert json.loads(item_json.read_text())["model"]["model"] == f"powersmp:item/utility/{item}"
+              assert json.loads(model_json.read_text())["textures"]["layer0"] == f"powersmp:utility/{item}"
+              assert texture.read_bytes().startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10]))
+          print(f"Validated {len(ids)} ability icons, {len(utility)} utility item icons, and atlas registration.")
           PY
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
