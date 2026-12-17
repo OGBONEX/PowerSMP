@@ -1,5 +1,5 @@
 name: PowerSMP
-version: 1.0.1
+version: 0.1.2
 main: me.ogbonex.powersmp.PowerSMP
 api-version: '1.21.11'
 authors: [OGBONEX]
