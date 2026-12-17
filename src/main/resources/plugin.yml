@@ -7,7 +7,7 @@ description: Original Power SMP gameplay plugin.
 commands:
   powersmp:
     description: Main Power SMP command.
-    usage: /powersmp [help|select|profile|stats|cooldowns|fkey]
+    usage: /powersmp [help|select|profile|stats|cooldowns|give]
     permission: powersmp.use
   ability1:
     description: Activate ability slot one.
